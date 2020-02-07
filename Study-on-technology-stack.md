@@ -17,6 +17,15 @@ features require -
 
 few articles related to the same -
 - https://gafferongames.com/post/why_cant_i_send_udp_packets_from_a_browser/
+- https://www.radixdlt.com/post/json-rpc-vs-rest/
 
 Libraries which can be useful
 - https://download.libsodium.org/doc/
+- https://www.treefrogframework.org/
+- http://cppcms.com/wikipp/en/page/main
+- https://github.com/HerikLyma/CPPWebFramework
+- https://github.com/lz4/lz4
+- https://github.com/JordiRos/remoteimgui
+- https://github.com/haywire/haywire
+- https://github.com/h2o/h2o
+- https://github.com/skypjack/uvw
