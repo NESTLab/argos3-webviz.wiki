@@ -29,3 +29,12 @@ Libraries which can be useful
 - https://github.com/haywire/haywire
 - https://github.com/h2o/h2o
 - https://github.com/skypjack/uvw
+
+
+
+### Work on transporting the OpeGL draw commands
+A possible alternative can be glTF
+- http://github.khronos.org/glTF-Sample-Viewer/
+GLX routing(but rendering will be done serverside)
+- https://community.khronos.org/t/opengl-over-a-network/61049/5
+
