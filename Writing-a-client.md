@@ -21,96 +21,117 @@ The client can selectively `subscribe` to all or any topics while connecting lik
 Every message on any topic will be of type "JSON" (with MIME-TYPE `application/json`) like,
 ```json
 {
-    "type": "broadcast",
-    "...": []
+  "type": "broadcast",
+  "...": []
 }
 ```
 where type can be anyone of `broadcast`,`event`,`log`
 
 **NOTE:** topic names are plural (broadcasts, events, logs) and each message-type is singular (broadcast, event, log)
 
-### Topic: broadcast
-Messages on the topic `broadcast` contains the full experiment state, which is emitted at the rate defined in experiment file by parameter `broadcast_frequency` (default: 10 Hz).
+### Topic: broadcasts
+Messages on the topic `broadcasts` contains the full experiment state, which is emitted at the rate defined in experiment file by parameter `broadcast_frequency` (default: 10 Hz).
 
 Format:
 ```json
 {
-   "type": "broadcast",
-   "arena":{
-      "center":{
-         "x":0.0,
-         "y":0.0,
-         "z":0.0
+  "type": "broadcast",
+  "state": "EXPERIMENT_PLAYING",
+  "steps": 24692,
+  "timestamp": 1584200000000,
+  "arena": {
+    "center": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "size": {
+      "x": 5,
+      "y": 5,
+      "z": 1
+    }
+  },
+  "entities": [
+    {
+      "id": "wall_north",
+      "is_movable": false,
+      "orientation": {
+        "w": 1,
+        "x": 0,
+        "y": 0,
+        "z": 0
       },
-      "size":{
-         "x":5.0,
-         "y":5.0,
-         "z":1.0
-      }
-   },
-   "entities":[
-      {
-         "id":"wall_north",
-         "is_movable":false,
-         "orientation":{
-            "w":1.0,
-            "x":0.0,
-            "y":0.0,
-            "z":0.0
-         },
-         "position":{
-            "x":0.0,
-            "y":2.0,
-            "z":0.0
-         },
-         "scale":{
-            "x":4.0,
-            "y":0.1,
-            "z":0.5
-         },
-         "type":"box"
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
       },
-      {
-         "id":"fb0",
-         "leds":[
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000",
-            "0x000000"
-         ],
-         "orientation":{
-            "w":0.17354664003293813,
-            "x":-0.0,
-            "y":-0.0,
-            "z":-0.9848256514395215
-         },
-         "points":[
-
-         ],
-         "position":{
-            "x":1.0,
-            "y":0.0,
-            "z":0.0
-         },
-         "rays":[
-            "false:0.0843093,0.0110995,0.06:0.183454,0.0241521,0.06",
-            "false:0.0843093,-0.0110995,0.06:0.183454,-0.0241521,0.06"
-         ],
-         "type":"foot-bot"
+      "scale": {
+        "x": 4,
+        "y": 0.1,
+        "z": 0.5
       },
-   ],
-   "state":"EXPERIMENT_PLAYING",
-   "steps":24692,
-   "timestamp":1584200000000
-
+      "type": "box"
+    },
+    {
+      "id": "fb0",
+      "leds": [
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000",
+        "0x000000"
+      ],
+      "orientation": {
+        "w": 0.17354664003293813,
+        "x": 0,
+        "y": 0,
+        "z": -0.9848256514395215
+      },
+      "points": [],
+      "position": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rays": [
+        "false:0.0843093,0.0110995,0.06:0.183454,0.0241521,0.06",
+        "false:0.0843093,-0.0110995,0.06:0.183454,-0.0241521,0.06"
+      ],
+      "type": "foot-bot"
+    }
+  ]
 }
 ```
-`Entities` is list of all the entities in the experiment, the JSON format of which is not standard, and may be different to make the size of final JSON payload small. Though, all of the default entities defined in project follow the same format.
+Every message contains a parameter `Entities` which contains `JSON`ified state of all the entities in the experiment. Each Entity has some mandatory parameters,
+```json
+{
+  "type": "..",
+  "id": "wall_north",
+  "orientation": {
+    "w": 1,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "..": "..."
+}
+```
+Where "type" is the static string which is used throughout ARGoS to identify that entity type.
+All other optional parameters may or may not follow any standard (as long as server and client both know the format), to make the size of final JSON payload small (Like as shown in example above, each `ray` is just one line with `bool:start_x,start_y,start_z:end_x,end_y,end_z`).
+
+### Topic: events
+
+### Topic: logs
