@@ -135,3 +135,21 @@ All other optional parameters may or may not follow any standard (as long as ser
 ### Topic: events
 
 ### Topic: logs
+```json
+{
+  "type":"log",
+  "timestamp":1584640119430,
+  "messages":[
+    {
+      "log_type":"LOG",
+      "log_message":"1 client connected (Total: 1)",
+      "step":"8981"
+    },
+    {
+      "log_type":"LOGERR",
+      "log_message":"Robot fb0 stuck!",
+      "step":"8981"
+    }
+  ]
+}
+```
