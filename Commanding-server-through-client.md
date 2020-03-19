@@ -45,10 +45,10 @@ Command to Fastforward the experiment.
 ```json
 {
   "command": "fastforward",
-  "ff_draw_frames_every": 10
+  "steps": 10
 }
 ```
-`ff_draw_frames_every` is optional, and defaults to value defined in experiment(.argos) file, like
+`steps` is optional, and defaults to value defined in experiment(.argos) file, like
 ```xml
 <visualization>
   <webviz ff_draw_frames_every=10 />
