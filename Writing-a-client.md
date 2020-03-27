@@ -17,6 +17,7 @@ The client can selectively `subscribe` to all or any topics while connecting lik
 - `ws://localhost:3000?broadcast`
 - `ws://localhost:3000?events,broadcast,logs`
 
+**NOTE:** Events are not realtime, they are published in next cycle of Broadcast (which runs at frequency defined in `broadcast_frequency`)
 
 Every message on any topic will be of type "JSON" (with MIME-TYPE `application/json`) like,
 ```json
