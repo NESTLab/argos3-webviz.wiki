@@ -1,21 +1,18 @@
-The ARGoS3-Webviz contains a http server and a websockets server.
-
-Http server is used to control the simulation. (It will in future be used to integrate Lua script editor).
-Websockets server is used to broadcast the experiment state.
+The ARGoS3-Webviz contains a websockets server, which can be used to receive experiment state / control simulation.
 
 The implemented Websockets protocol is very basic, and hence may not be used with something complex like `sockets.io`. You can develop a client application in any technology given it can communicate to Argos3-webviz over websockets.
 
 ## Connecting to server
 A websocket client can connect to the server with its IP and port (Note: the port is what is defined in the experiement.argos file. Default: 3000). ex: `ws://localhost:3000`
 
-By default, when no get parameters are defined, the client is `subscribed` to all the topics listed below,
+By default, when no `get parameters` are defined, the client is `subscribed` to all the topics listed below,
  - broadcasts
  - events
  - logs
 
-The client can selectively `subscribe` to all or any topics while connecting like,
-- `ws://localhost:3000?broadcast`
-- `ws://localhost:3000?events,broadcast,logs`
+The client can selectively `subscribe` to some of or all the topics while connecting like,
+- `ws://localhost:3000?broadcasts`
+- `ws://localhost:3000?events,broadcasts,logs`
 
 **NOTE:** Events are not realtime, they are published in next cycle of Broadcast (which runs at frequency defined in `broadcast_frequency`)
 
@@ -26,7 +23,7 @@ Every message on any topic will be of type "JSON" (with MIME-TYPE `application/j
   "...": []
 }
 ```
-where type can be anyone of `broadcast`,`event`,`log`
+where type can be any of `broadcast`,`event`,`log`
 
 **NOTE:** topic names are plural (broadcasts, events, logs) and each message-type is singular (broadcast, event, log)
 
